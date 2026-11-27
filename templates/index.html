@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Tiểu luận cuối kỳ</h1>
+<p class="lead">Bốn dự án nhỏ gộp trong một trang web. Chọn một dự án để xem.</p>
+<div class="grid">
+  <a class="card" href="{{ url_for('project1.index') }}">
+    <span class="num">1</span>
+    <h2>Chuyển động Brown</h2>
+    <p>Mô phỏng 3D các hạt bụi trong hộp kín bằng bước ngẫu nhiên Gauss, có vệt quỹ đạo và 3 hình chiếu.</p>
+  </a>
+  <a class="card" href="{{ url_for('project2.index') }}">
+    <span class="num">2</span>
+    <h2>Bảng điều khiển cổ phiếu</h2>
+    <p>Lọc theo mức giá và khoảng ngày, xem bảng số liệu tô màu sàn/trần và biểu đồ có đường trung bình động.</p>
+  </a>
+  <a class="card" href="{{ url_for('project3.index') }}">
+    <span class="num">3</span>
+    <h2>Hồi quy tuyến tính</h2>
+    <p>Mô hình cholesterol theo tuổi và BMI, kèm công cụ tính BMI và dự đoán cholesterol.</p>
+  </a>
+  <a class="card" href="{{ url_for('project4.index') }}">
+    <span class="num">4</span>
+    <h2>Lạm phát và GDP Việt Nam</h2>
+    <p>Phân tích quan hệ giữa lạm phát và tăng trưởng GDP giai đoạn 1996 - 2024 bằng seaborn.</p>
+  </a>
+</div>
+{% endblock %}

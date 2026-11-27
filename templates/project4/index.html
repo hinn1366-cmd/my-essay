@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Dự án 4: Lạm phát và GDP Việt Nam{% endblock %}
+{% block content %}
+<h1>Dự án 4: Lạm phát và tăng trưởng GDP của Việt Nam ({{ s.year_min }} - {{ s.year_max }})</h1>
+<p class="lead">Dữ liệu từ hai file <code>vietnam_gdp_growth_1985_2024.csv</code> (tăng trưởng GDP, %) và <code>vietnam_inflation_1996_2024.csv</code> (lạm phát, %). Hai file chỉ chung nhau các năm {{ s.year_min }} - {{ s.year_max }} ({{ s.n }} năm). Các biểu đồ vẽ bằng seaborn.</p>
+
+<section class="panel">
+  <h2>Thống kê mô tả</h2>
+  <div class="scroll" style="max-width:520px">{{ s.describe|safe }}</div>
+  <ul class="facts">
+    <li>Năm lạm phát cao nhất: <strong>{{ s.infl_max.Nam }}</strong> ({{ s.infl_max.LamPhat }}%, GDP {{ s.infl_max.GDP }}%).</li>
+    <li>Năm lạm phát thấp nhất: <strong>{{ s.infl_min.Nam }}</strong> ({{ s.infl_min.LamPhat }}%, GDP {{ s.infl_min.GDP }}%).</li>
+    <li>Năm tăng trưởng thấp nhất: <strong>{{ s.gdp_min.Nam }}</strong> ({{ s.gdp_min.GDP }}%, lạm phát {{ s.gdp_min.LamPhat }}%).</li>
+    <li>Năm tăng trưởng cao nhất: <strong>{{ s.gdp_max.Nam }}</strong> ({{ s.gdp_max.GDP }}%, lạm phát {{ s.gdp_max.LamPhat }}%).</li>
+    <li>Tương quan cùng năm: Pearson <strong>{{ '%.3f'|format(s.pearson) }}</strong>, Spearman <strong>{{ '%.3f'|format(s.spearman) }}</strong>.</li>
+    {% for g, c, n in s.corr_period %}
+    <li>Tương quan giai đoạn {{ g }}: <strong>{{ '%+.2f'|format(c) }}</strong> ({{ n }} năm).</li>
+    {% endfor %}
+  </ul>
+</section>
+
+{% for c in charts %}
+<section class="panel">
+  <h2>{{ c.title }}</h2>
+  <img class="chart" alt="{{ c.title }}" src="data:image/png;base64,{{ c.img }}">
+</section>
+{% endfor %}
+
+<section class="panel">
+  <h2>Phân tích</h2>
+  <p><strong>Bức tranh chung (1996 - 2024).</strong> Tăng trưởng GDP khá ổn định, trung bình 6,43%/năm (độ lệch chuẩn 1,43; thấp nhất 2,6% năm 2021, cao nhất 9,3% năm 1996). Lạm phát biến động mạnh hơn nhiều: trung bình 5,61% nhưng trung vị chỉ 3,8% và độ lệch chuẩn 5,09, tức là phần lớn các năm lạm phát thấp, kéo lên bởi một vài năm rất cao. Hai đỉnh nổi bật là <strong>2008 (23,1%)</strong> và <strong>2011 (18,7%)</strong>; ngược lại lạm phát âm vào <strong>2000 (-1,7%)</strong> và <strong>2001 (-0,4%)</strong>.</p>
+
+  <p><strong>Các giai đoạn.</strong></p>
+  <ul>
+    <li><em>1996 - 2007:</em> tăng trưởng trung bình 6,96%, lạm phát trung bình 4,75%. Đây là giai đoạn tăng trưởng cao nhất.</li>
+    <li><em>2008 - 2011:</em> lạm phát trung bình vọt lên 14,42% trong khi tăng trưởng giảm còn 5,98%. Đây là giai đoạn "lạm phát cao, tăng trưởng chậm lại".</li>
+    <li><em>2012 - 2019:</em> lạm phát hạ từ 9,1% (2012) xuống khoảng 3% (2018 - 2019), trong khi tăng trưởng tăng từ 5,5% lên 7,5%. Lạm phát trung bình chỉ còn 4,11% và tăng trưởng 6,62%.</li>
+    <li><em>2020 - 2024:</em> lạm phát thấp nhất (trung bình 3,02%) nhưng tăng trưởng cũng thấp nhất (5,24%), do hai năm 2020 - 2021 chỉ đạt 2,9% và 2,6% (trùng với giai đoạn đại dịch Covid-19, đây là bối cảnh bên ngoài dữ liệu), sau đó phục hồi mạnh lên 8,5% năm 2022.</li>
+  </ul>
+
+  <p><strong>Mối liên hệ.</strong> Tính chung cả 29 năm, tương quan giữa tăng trưởng GDP và lạm phát <strong>gần như bằng 0</strong> (Pearson -0,02; Spearman -0,04), nên không có quan hệ tuyến tính đơn giản giữa hai chỉ tiêu. Độ trễ 1 năm cũng yếu (GDP năm t với lạm phát năm t+1: +0,17; lạm phát năm t với GDP năm t+1: -0,15). Khi tách theo giai đoạn thì dấu của quan hệ đổi theo từng thời kỳ: -0,82 ở 2012 - 2019 (lạm phát giảm khi tăng trưởng tăng), +0,61 ở 2020 - 2024 (cả hai cùng thấp rồi cùng phục hồi). Hai con số này chỉ dựa trên 8 và 5 năm nên chỉ mang tính tham khảo. Đáng chú ý hơn là lạm phát có tính "dai dẳng": tương quan giữa lạm phát năm t và năm t+1 là +0,43, tức là năm lạm phát cao thường được nối tiếp bởi năm lạm phát còn cao (ba năm liên tiếp 2010 - 2012 đều từ 9% trở lên).</p>
+
+  <p><strong>Kết luận.</strong> Dữ liệu cho thấy lạm phát cao không đi kèm tăng trưởng cao hơn: các năm lạm phát từ 8% trở lên đều rơi vào 2005 - 2012, và giai đoạn lạm phát cao nhất (2008 - 2011) có tăng trưởng thấp hơn giai đoạn trước đó. Tuy vậy, quan hệ này không ổn định theo thời gian và không thể kết luận về nhân quả chỉ từ hai chuỗi số với 29 quan sát; lạm phát và tăng trưởng còn chịu tác động của nhiều yếu tố khác không có trong dữ liệu.</p>
+</section>
+{% endblock %}

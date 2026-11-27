@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Tiểu luận cuối kỳ{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="{{ url_for('home') }}">Tiểu luận cuối kỳ</a>
+      <nav>
+        {% for ep, label in nav %}
+          <a href="{{ url_for(ep) }}" class="{{ 'active' if current == ep else '' }}">{{ label }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    {% block content %}{% endblock %}
+  </main>
+  <footer>Tiểu luận cuối kỳ: 4 dự án nhỏ trong một ứng dụng Flask</footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

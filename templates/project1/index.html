@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Dự án 1: Chuyển động Brown{% endblock %}
+{% block content %}
+<h1>Dự án 1: Mô phỏng chuyển động Brown trong hộp đóng kín</h1>
+<p class="lead">Các hạt bụi di chuyển ngẫu nhiên trong hộp lập phương 3D; vệt mờ dần cho thấy đường đi gần đây của mỗi hạt.</p>
+
+<section class="panel">
+  <video controls loop muted autoplay playsinline preload="metadata">
+    <source src="{{ url_for('static', filename='project1/brownian.mp4') }}" type="video/mp4">
+    Trình duyệt của bạn không hỗ trợ phát video.
+  </video>
+  <p class="muted" style="margin-bottom:0">Bên phải là 3 hình chiếu xy, yz, xz; các góc hiển thị tọa độ hiện tại của 3 hạt đầu tiên.</p>
+</section>
+
+<section class="panel">
+  <h2>Tham số mô phỏng</h2>
+  <dl class="params">
+    {% for k, v in params.items() %}<div><dt>{{ k }}</dt><dd>{{ v }}</dd></div>{% endfor %}
+  </dl>
+</section>
+
+<section class="panel">
+  <h2>Cách mô phỏng</h2>
+  <ul class="facts">
+    <li><strong>Bước ngẫu nhiên Gauss:</strong> vị trí mới bằng vị trí cũ cộng một bước ngẫu nhiên, <code>S<sub>n</sub> = S<sub>n-1</sub> + X<sub>n</sub></code>, với <code>X<sub>n</sub> ~ N(0, σ²)</code> độc lập trên mỗi trục. Đây là xấp xỉ rời rạc của quá trình Wiener (chuyển động Brown).</li>
+    <li><strong>Điều kiện biên phản xạ:</strong> hạt vượt ra ngoài thành hộp thì bị bật ngược lại vào trong, nên không bao giờ bay ra khỏi hộp.</li>
+    <li><strong>Truy vết đường đi:</strong> lưu lịch sử vị trí của từng hạt và vẽ các bước gần nhất thành vệt mờ dần.</li>
+    <li><strong>Xuất video:</strong> NumPy tính quỹ đạo, Matplotlib <code>FuncAnimation</code> dựng từng khung hình rồi lưu thành mp4.</li>
+  </ul>
+  <h3>Mã nguồn phần mô phỏng (NumPy)</h3>
+  <pre>{{ code }}</pre>
+</section>
+{% endblock %}

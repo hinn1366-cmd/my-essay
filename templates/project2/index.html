@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Dự án 2: Bảng điều khiển cổ phiếu{% endblock %}
+{% block content %}
+<h1>Dự án 2: Bảng điều khiển phân tích biến động giá cổ phiếu</h1>
+<p class="lead">Dữ liệu gồm {{ n_days }} ngày giao dịch, mỗi ngày có 7 mức giá (giá 7 là giá đóng cửa). Giá tham chiếu là giá đóng cửa ngày liền trước (ngày đầu lấy 10.000); giá sàn bằng 90% và giá trần bằng 110% giá tham chiếu.</p>
+
+<div id="app" data-api="{{ url_for('project2.api') }}" data-close="{{ close }}" data-days="{{ n_days }}">
+
+  <section class="panel">
+    <h2>1. Bộ lọc và nút điều khiển</h2>
+    <div class="controls">
+      <label>Mức giá
+        <select id="col">
+          {% for c in cols %}<option value="{{ c }}" {{ 'selected' if c == close else '' }}>{{ c }}</option>{% endfor %}
+        </select>
+      </label>
+      <label>Từ ngày <output id="startVal">1</output>
+        <input type="range" id="start" min="1" max="{{ n_days }}" value="1">
+      </label>
+      <label>Đến ngày <output id="endVal">{{ n_days }}</output>
+        <input type="range" id="end" min="1" max="{{ n_days }}" value="{{ n_days }}">
+      </label>
+      <label>Cửa sổ MA (ngày) <output id="maVal">20</output>
+        <input type="range" id="ma" min="2" max="100" value="20">
+      </label>
+      <label>Số dòng hiển thị trong bảng
+        <select id="rows">
+          {% for r in row_choices %}<option value="{{ r }}" {{ 'selected' if r == 15 else '' }}>{{ 'Tất cả' if r == 0 else r }}</option>{% endfor %}
+        </select>
+      </label>
+      <div>
+        <label class="chk"><input type="checkbox" id="showMa" checked> Hiện đường trung bình động (MA)</label>
+        <label class="chk"><input type="checkbox" id="showRef" checked> Hiện giá tham chiếu, sàn, trần</label>
+      </div>
+      <div><button class="btn warn" id="reset" type="button">⟳ Đặt lại</button></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Thống kê mức giá đã chọn</h2>
+    <div class="scroll" id="summary"></div>
+  </section>
+
+  <section class="panel">
+    <h2>2. Bảng số liệu</h2>
+    <div class="legend">
+      <span><span class="sw" style="background:var(--yellow)"></span>Giá tham chiếu</span>
+      <span><span class="sw" style="background:var(--blue)"></span>Giá sàn</span>
+      <span><span class="sw" style="background:var(--purple)"></span>Giá trần</span>
+      <span style="color:var(--up)">Chữ xanh lá: cao hơn tham chiếu</span>
+      <span style="color:var(--down)">Chữ đỏ: thấp hơn tham chiếu</span>
+    </div>
+    <div class="tablebox" id="table"></div>
+    <p class="muted" id="tableNote" style="margin:8px 0 0"></p>
+  </section>
+
+  <section class="panel">
+    <h2>3. Biểu đồ</h2>
+    <img id="chart" class="chart" alt="Biểu đồ biến động giá">
+  </section>
+  <p class="muted" id="status"></p>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/project2.js') }}"></script>{% endblock %}
